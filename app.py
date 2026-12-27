@@ -36,7 +36,7 @@ SYSTEM_PROMPT = "You are a helpful and empathetic customer support AI agent for 
 with st.sidebar:
     openai_key = st.text_input("OpenAI API Key:", type="password")
     gemini_key = st.text_input("Google Gemini API Key (Optional):", type="password")
-    selected_models = st.multiselect("Select Models:", ["OpenAI: gpt-4o-mini", "OpenAI: gpt-4o", "Google: gemini-2.5-flash"], default=["OpenAI: gpt-4o-mini"])
+    selected_models = st.multiselect("Select Models:", ["OpenAI: gpt-4o-mini", "OpenAI: gpt-4o", "Google: gemini-2.0-flash"], default=["OpenAI: gpt-4o-mini"])
     with st.expander("Sandbox DB"):
         st.json(BASE_DB)
 
