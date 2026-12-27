@@ -38,8 +38,8 @@ with st.sidebar:
     gemini_key = st.text_input("Google Gemini API Key (Optional):", type="password")
     selected_models = st.multiselect(
         "Select Models:",
-        ["OpenAI: gpt-4o-mini", "OpenAI: gpt-4o", "Google: gemini-2.5-flash", "Google: gemini-2.5-pro"],
-        default=["OpenAI: gpt-4o-mini", "Google: gemini-2.5-flash"]
+        ["OpenAI: gpt-4o-mini", "OpenAI: gpt-4o", "Google: gemini-2.0-flash", "Google: gemini-2.5-pro"],
+        default=["OpenAI: gpt-4o-mini", "Google: gemini-2.0-flash"]
     )
     with st.expander("Sandbox DB"):
         st.json(BASE_DB)
