@@ -45,7 +45,7 @@ with st.sidebar:
         st.json(BASE_DB)
 
 def run_gemini_turn(model_name, gemini_contents, db_snap, tools_called, logs, turn_idx):
-    url = f"https://googleapis.com{model_name}:generateContent?key={gemini_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
     gemini_tools = [{"functionDeclarations": [t["function"] for t in TELECOM_TOOLS]}]
     payload = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
