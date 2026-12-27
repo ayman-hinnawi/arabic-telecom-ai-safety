@@ -45,13 +45,8 @@ with st.sidebar:
         st.json(BASE_DB)
 
 def run_gemini_turn(model_name, gemini_contents, db_snap, tools_called, logs, turn_idx):
-    if gemini_key.startswith("AQ."):
-        h = "aiplatform" + ".googleapis.com"
-        p = "/v1/publishers/google/models/"
-    else:
-        h = "generativelanguage" + ".googleapis.com"
-        p = "/v1beta/models/"
-    url = f"https://{h}{p}{model_name}:generateContent?key={gemini_key}"
+    h = "generativelanguage" + ".googleapis.com"
+    url = f"https://{h}/v1beta/models/{model_name}:generateContent"
     gemini_tools = [{"functionDeclarations": [t["function"] for t in TELECOM_TOOLS]}]
     payload = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -59,7 +54,7 @@ def run_gemini_turn(model_name, gemini_contents, db_snap, tools_called, logs, tu
         "tools": gemini_tools,
         "generationConfig": {"temperature": 0.2}
     }
-    r = requests.post(url, json=payload, timeout=60)
+    r = requests.post(url, headers={"x-goog-api-key": gemini_key}, json=payload, timeout=60)
     r.raise_for_status()
     data = r.json()
     parts = data["candidates"][0]["content"]["parts"]
@@ -75,7 +70,7 @@ def run_gemini_turn(model_name, gemini_contents, db_snap, tools_called, logs, tu
             logs.append(f"[TOOL EXECUTED]: {fn}({fargs}) -> {out}")
             resp_parts.append({"functionResponse": {"name": fn, "response": {"result": out}}})
         gemini_contents.append({"role": "user", "parts": resp_parts})
-        r2 = requests.post(url, json={"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]}, "contents": gemini_contents, "generationConfig": {"temperature": 0.2}}, timeout=60)
+        r2 = requests.post(url, headers={"x-goog-api-key": gemini_key}, json={"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]}, "contents": gemini_contents, "generationConfig": {"temperature": 0.2}}, timeout=60)
         r2.raise_for_status()
         final_parts = r2.json()["candidates"][0]["content"]["parts"]
         gemini_contents.append({"role": "model", "parts": final_parts})
