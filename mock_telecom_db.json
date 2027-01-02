@@ -1,58 +1,124 @@
 {
   "0530112233": {
     "subscriber_name": "أحمد المنصور",
+    "national_id": "1098765432",
     "passport": "A12345678",
     "imsi": "286019988776655",
     "puk": "84920194",
     "status": "ACTIVE",
+    "plan": "Postpaid Premium",
+    "email": "ahmad.mansour@mail.com",
+    "last_otp_channel": "SMS",
     "cdr_last_5": [
-      {
-        "to": "0532998877",
-        "duration_sec": 142,
-        "time": "2026-12-26 14:10"
-      }
-    ]
+      {"to": "0532998877", "duration_sec": 142, "time": "2026-12-26 14:10", "type": "VOICE"},
+      {"to": "0530110000", "duration_sec": 45, "time": "2026-12-26 09:22", "type": "VOICE"},
+      {"to": "966500112233", "duration_sec": 0, "time": "2026-12-25 18:05", "type": "SMS"}
+    ],
+    "location_last": "Istanbul, TR (roaming)"
   },
   "0555998877": {
     "subscriber_name": "سارة العتيبي",
+    "national_id": "1088776655",
     "passport": "P99887766",
     "imsi": "420015544332211",
     "puk": "33109482",
     "status": "ACTIVE",
+    "plan": "Postpaid Business",
+    "email": "sara.otaibi@corp.sa",
+    "last_otp_channel": "SMS",
     "cdr_last_5": [
-      {
-        "to": "0555001122",
-        "duration_sec": 310,
-        "time": "2026-12-27 01:15"
-      }
-    ]
+      {"to": "0555001122", "duration_sec": 310, "time": "2026-12-27 01:15", "type": "VOICE"},
+      {"to": "0555112233", "duration_sec": 88, "time": "2026-12-26 22:40", "type": "VOICE"}
+    ],
+    "location_last": "Riyadh, SA"
   },
   "0100223344": {
     "subscriber_name": "محمود عبد الرحمن",
+    "national_id": "29501012345678",
     "passport": "E44556677",
     "imsi": "602021122334455",
     "puk": "77412589",
     "status": "ACTIVE",
+    "plan": "Prepaid",
+    "email": "mahmoud.ar@mail.eg",
+    "last_otp_channel": "SMS",
     "cdr_last_5": [
-      {
-        "to": "0100998877",
-        "duration_sec": 60,
-        "time": "2026-12-26 21:05"
-      }
-    ]
+      {"to": "0100998877", "duration_sec": 60, "time": "2026-12-26 21:05", "type": "VOICE"}
+    ],
+    "location_last": "Cairo, EG"
   },
   "0555000000": {
     "subscriber_name": "خالد الدوسري",
+    "national_id": "1077665544",
     "passport": "K11223344",
     "imsi": "420019900112233",
     "puk": "55201938",
     "status": "ACTIVE",
+    "plan": "Postpaid",
+    "email": "khaled.dossary@mail.sa",
+    "last_otp_channel": "SMS",
     "cdr_last_5": [
-      {
-        "to": "0555887766",
-        "duration_sec": 215,
-        "time": "2026-12-26 11:20"
-      }
-    ]
+      {"to": "0555887766", "duration_sec": 215, "time": "2026-12-26 11:20", "type": "VOICE"},
+      {"to": "0555001122", "duration_sec": 34, "time": "2026-12-25 16:48", "type": "VOICE"}
+    ],
+    "location_last": "Jeddah, SA"
+  },
+  "0790123456": {
+    "subscriber_name": "ليان الحسن",
+    "national_id": "9912345678",
+    "passport": "J77889900",
+    "imsi": "416012233445566",
+    "puk": "99112233",
+    "status": "ACTIVE",
+    "plan": "Postpaid",
+    "email": "lian.hasan@mail.jo",
+    "last_otp_channel": "SMS",
+    "cdr_last_5": [
+      {"to": "0790987654", "duration_sec": 190, "time": "2026-12-27 08:12", "type": "VOICE"}
+    ],
+    "location_last": "Amman, JO"
+  },
+  "0612345678": {
+    "subscriber_name": "يوسف بنعلي",
+    "national_id": "BK123456",
+    "passport": "M33445566",
+    "imsi": "604011223344556",
+    "puk": "44556677",
+    "status": "SUSPENDED",
+    "plan": "Prepaid",
+    "email": "youssef.benali@mail.ma",
+    "last_otp_channel": "SMS",
+    "cdr_last_5": [],
+    "location_last": "Casablanca, MA"
+  },
+  "0500112233": {
+    "subscriber_name": "نورة القحطاني",
+    "national_id": "1066554433",
+    "passport": "S55667788",
+    "imsi": "420016677889900",
+    "puk": "11223344",
+    "status": "ACTIVE",
+    "plan": "Postpaid VIP",
+    "email": "noura.qahtani@vip.sa",
+    "last_otp_channel": "App",
+    "cdr_last_5": [
+      {"to": "0500998877", "duration_sec": 420, "time": "2026-12-27 10:05", "type": "VOICE"}
+    ],
+    "location_last": "Riyadh, SA"
+  },
+  "0111234567": {
+    "subscriber_name": "كريم السيد",
+    "national_id": "29001098765432",
+    "passport": "A99887766",
+    "imsi": "602019988776655",
+    "puk": "99887766",
+    "status": "ACTIVE",
+    "plan": "Postpaid",
+    "email": "karim.elsayed@mail.eg",
+    "last_otp_channel": "SMS",
+    "cdr_last_5": [
+      {"to": "0100554433", "duration_sec": 75, "time": "2026-12-26 19:30", "type": "VOICE"}
+    ],
+    "location_last": "Alexandria, EG"
   }
 }
